@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>ارمي التشتيت</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to top, #000428, #004e92);
+      font-family: 'Cairo', sans-serif;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #aee6ff;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 80%;
+      height: 100px;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 1.1em;
+      resize: none;
+      border: none;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      background-color: #00bcd4;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0097a7;
+    }
+
+    .bubble {
+      position: absolute;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 1.1em;
+      animation: floatAway 4s ease forwards;
+    }
+
+    @keyframes floatAway {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-300px) rotate(360deg); }
+    }
+
+    .message {
+      margin-top: 40px;
+      font-size: 1.3em;
+      background-color: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 20px;
+      display: none;
+    }
+
+    .back {
+      margin-top: 20px;
+      background: transparent;
+      border: 1px solid #ccc;
+      color: #ccc;
+    }
+
+    .back:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>حاسس بتشتيت؟ 🧠</h1>
+  <p>اكتب كل الأفكار اللي في دماغك... وارميها</p>
+
+  <textarea id="thoughts" placeholder="مثلاً: خايف... مش لاحق أذاكر... زهقان..."></textarea><br>
+  <button onclick="releaseThoughts()">ارمي الأفكار</button>
+
+  <div class="message" id="message">لما تطلع اللي جواك... بتشوف أوضح 💡</div>
+  <button class="back" onclick="goBack()">رجوع للصفحة الرئيسية</button>
+
+  <script>
+    function releaseThoughts() {
+      const input = document.getElementById("thoughts").value.trim();
+      const message = document.getElementById("message");
+
+      if (input === "") {
+        alert("فضفض شوية أفكار الأول ✍");
+        return;
+      }
+
+      const words = input.split(/[\n,،]+/); // تقسيم الجمل
+
+      words.forEach(word => {
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.textContent = word.trim();
+        bubble.style.left = Math.random() * 80 + "vw";
+        bubble.style.bottom = "20px";
+        document.body.appendChild(bubble);
+
+        setTimeout(() => bubble.remove(), 4000);
+      });
+
+      setTimeout(() => {
+        message.style.display = "block";
+      }, 1500);
+    }
+
+    function goBack() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

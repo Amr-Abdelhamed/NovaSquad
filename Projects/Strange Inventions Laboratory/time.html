@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>⏳ مؤقت التركيز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #111;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      padding: 50px;
+      direction: rtl;
+    }
+    h1 { color: #00ffe7; }
+    .controls { margin: 20px 0; }
+    input {
+      padding: 10px;
+      width: 60px;
+      text-align: center;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    .start { background: #00cec9; color: black; }
+    .pause { background: #fdcb6e; color: black; }
+    .reset { background: #d63031; color: white; }
+    #display {
+      font-size: 3em;
+      margin: 30px 0;
+      color: #00ffe7;
+    }
+    .message {
+      font-size: 1.2em;
+      color: #55efc4;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⏳ مؤقت التركيز</h1>
+  <p>حددي الوقت بالدقايق وابدأي المهمة!</p>
+
+  <div class="controls">
+    <input type="number" id="minutes" value="5" min="1" max="120"> دقيقة
+    <br><br>
+    <button class="start" onclick="startTimer()">ابدأ</button>
+    <button class="pause" onclick="pauseTimer()">إيقاف مؤقت</button>
+    <button class="reset" onclick="resetTimer()">إعادة</button>
+  </div>
+
+  <div id="display">05:00</div>
+  <div class="message" id="doneMsg"></div>
+
+  <script>
+    let timer = null;
+    let remainingTime = 0;
+    let isRunning = false;
+
+    function updateDisplay() {
+      const mins = Math.floor(remainingTime / 60);
+      const secs = remainingTime % 60;
+      const minsStr = String(mins).padStart(2, '0');
+      const secsStr = String(secs).padStart(2, '0');
+      document.getElementById('display').textContent = minsStr + ":" + secsStr;
+    }
+
+    function startTimer() {
+      if (!isRunning) {
+        const input = document.getElementById('minutes');
+        const msg = document.getElementById('doneMsg');
+
+        if (remainingTime === 0) {
+          let mins = parseInt(input.value);
+          if (isNaN(mins) || mins <= 0) return;
+          remainingTime = mins * 60;
+        }
+
+        isRunning = true;
+        msg.textContent = "";
+
+        timer = setInterval(() => {
+          if (remainingTime > 0) {
+            remainingTime--;
+            updateDisplay();
+          } else {
+            clearInterval(timer);
+            isRunning = false;
+            document.getElementById('display').textContent = "00:00";
+            msg.textContent = "✅ خلصت المهمة! ممتاز 👏";
+          }
+        }, 1000);
+
+        updateDisplay();
+      }
+    }
+
+    function pauseTimer() {
+      clearInterval(timer);
+      isRunning = false;
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      isRunning = false;
+      remainingTime = 0;
+      document.getElementById('minutes').value = 5;
+      document.getElementById('display').textContent = "05:00";
+      document.getElementById('doneMsg').textContent = "";
+    }
+  </script>
+
+</body>
+</html>

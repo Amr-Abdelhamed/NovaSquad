@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>🔍 فحص حالتي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #2c3e50, #4ca1af);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      padding: 40px;
+      direction: rtl;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: #f1c40f;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: #fefefe;
+    }
+
+    .scanner {
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 10px;
+      margin: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .scan-btn {
+      background: #16a085;
+      color: white;
+    }
+
+    .scan-btn:hover {
+      background: #1abc9c;
+    }
+
+    .result {
+      margin-top: 30px;
+      font-size: 1.5em;
+      color: #ecf0f1;
+    }
+
+    .scan-box {
+      margin-top: 30px;
+      border: 2px dashed #f1c40f;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.3);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 5px #f1c40f; }
+      50% { box-shadow: 0 0 20px #f1c40f; }
+      100% { box-shadow: 0 0 5px #f1c40f; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔍 افحص حالتك النفسية</h1>
+  <p>اضغطي الزر وخلينا نعملك سكان لمشاعرك الآن</p>
+
+  <div class="scanner">
+    <button class="scan-btn" onclick="startScan()">ابدئي الفحص</button>
+    <div id="scanBox" class="scan-box" style="display:none;">
+      جاري الفحص...
+    </div>
+    <div class="result" id="resultText"></div>
+  </div>
+
+  <script>
+    const scanBox = document.getElementById("scanBox");
+    const resultText = document.getElementById("resultText");
+
+    const messages = [
+      "💖 طاقتك إيجابية... استمري كده!",
+      "🌧 حاسّة إنك مضغوطة شوية... خدي نفس عميق 💆‍♀",
+      "🔥 في توتر جواكي... امشي 5 دقايق وارجعي",
+      "🌸 هادية وراقية جدًا دلوقتي، حلو الجو ده",
+      "😴 جسمك محتاج راحة، فكري تنامي بدري"
+    ];
+
+    function startScan() {
+      scanBox.style.display = "block";
+      resultText.textContent = "";
+      scanBox.textContent = "جاري الفحص...";
+
+      setTimeout(() => {
+        const msg = messages[Math.floor(Math.random() * messages.length)];
+        scanBox.style.display = "none";
+        resultText.textContent = msg;
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>

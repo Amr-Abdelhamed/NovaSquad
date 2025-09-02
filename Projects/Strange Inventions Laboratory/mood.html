@@ -1,0 +1,49 @@
+<!-- mood.html --><!DOCTYPE html><html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>فلتر المشاعر</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      direction: rtl;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      padding: 40px;
+      transition: background 0.5s, color 0.5s;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    .moods button {
+      margin: 10px;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 15px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    .happy { background: #ffeaa7; color: #000; }
+    .sad { background: #2d3436; color: #fff; }
+    .calm { background: #a29bfe; color: #000; }
+    .angry { background: #d63031; color: #fff; }
+    .love { background: #ff7675; color: #fff; }
+  </style>
+</head>
+<body>  <h1>🌈 فلتر المشاعر</h1>
+  <p>اختاري شعورك... والصفحة هتتغير حسب مودك!</p>  <div class="moods">
+    <button class="happy" onclick="changeMood('#ffeaa7', '#000')">فرحانة 😊</button>
+    <button class="sad" onclick="changeMood('#2d3436', '#fff')">زعلانة 😢</button>
+    <button class="calm" onclick="changeMood('#a29bfe', '#000')">هادية 😌</button>
+    <button class="angry" onclick="changeMood('#d63031', '#fff')">متضايقة 😡</button>
+    <button class="love" onclick="changeMood('#ff7675', '#fff')">رومانسية 💕</button>
+  </div>  <script>
+    function changeMood(bg, text) {
+      document.body.style.background = bg;
+      document.body.style.color = text;
+    }
+  </script></body>
+</html>

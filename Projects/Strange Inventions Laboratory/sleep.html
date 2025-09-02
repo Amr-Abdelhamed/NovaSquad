@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>🛌 صفحة النوم المريح</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #1e3c72, #2a5298);
+      color: white;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      direction: rtl;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      margin-bottom: 10px;
+      color: #a2ded0;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: #dff9fb;
+    }
+
+    .timer-section {
+      margin: 40px auto;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 6px;
+      border: none;
+      width: 80px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .start { background: #7bed9f; color: #000; }
+    .reset { background: #ff6b81; color: #fff; }
+
+    #display {
+      font-size: 3.5em;
+      margin: 25px 0;
+      color: #70a1ff;
+    }
+
+    .message {
+      font-size: 1.2em;
+      color: #c7ecee;
+      margin-top: 15px;
+    }
+
+    .footer {
+      margin-top: 50px;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>😴 لحظة استرخاء</h1>
+  <p>اضبطي الوقت واستمتعي بموسيقى هادئة قبل النوم</p>
+
+  <div class="timer-section">
+    <input type="number" id="minutes" value="10" min="1" max="180"> دقيقة
+    <br><br>
+    <button class="start" onclick="startTimer()">ابدأ</button>
+    <button class="reset" onclick="resetTimer()">إعادة</button>
+    <div id="display">10:00</div>
+    <div class="message" id="doneMsg"></div>
+  </div>
+
+  <audio id="sleepMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_144ca4df83.mp3" type="audio/mpeg">
+    متصفحك لا يدعم تشغيل الصوت.
+  </audio>
+
+  <div class="footer">مصمم لراحة بالك 💙</div>
+
+  <script>
+    let timer = null;
+    let remainingTime = 0;
+    let isRunning = false;
+    const music = document.getElementById("sleepMusic");
+
+    function updateDisplay() {
+      const mins = Math.floor(remainingTime / 60);
+      const secs = remainingTime % 60;
+      const minsStr = String(mins).padStart(2, '0');
+      const secsStr = String(secs).padStart(2, '0');
+      document.getElementById('display').textContent = minsStr + ":" + secsStr;
+    }
+
+    function startTimer() {
+      if (!isRunning) {
+        const input = document.getElementById('minutes');
+        const msg = document.getElementById('doneMsg');
+
+        if (remainingTime === 0) {
+          let mins = parseInt(input.value);
+          if (isNaN(mins) || mins <= 0) return;
+          remainingTime = mins * 60;
+        }
+
+        isRunning = true;
+        msg.textContent = "";
+
+        // تشغيل الموسيقى
+        music.volume = 0.2;
+        music.play();
+
+        timer = setInterval(() => {
+          if (remainingTime > 0) {
+            remainingTime--;
+            updateDisplay();
+          } else {
+            clearInterval(timer);
+            isRunning = false;
+            music.pause(); // إيقاف الموسيقى
+            music.currentTime = 0;
+            document.getElementById('display').textContent = "00:00";
+            msg.textContent = "🕯 الوقت انتهى... تصبحين على خير 💙";
+          }
+        }, 1000);
+
+        updateDisplay();
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      isRunning = false;
+      remainingTime = 0;
+      music.pause();
+      music.currentTime = 0;
+      document.getElementById('minutes').value = 10;
+      document.getElementById('display').textContent = "10:00";
+      document.getElementById('doneMsg').textContent = "";
+    }
+  </script>
+
+</body>
+</html>

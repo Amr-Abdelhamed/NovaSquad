@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>فرّغ مشاعرك</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #2c003e, #000);
+      font-family: 'Cairo', sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #ff3c68;
+    }
+
+    .feelings {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 1.2em;
+      background-color: #ff3c68;
+      border: none;
+      border-radius: 15px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover {
+      background-color: #e6004c;
+      transform: scale(1.1);
+    }
+
+    .effect {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2em;
+      animation: boom 0.8s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes boom {
+      0% { opacity: 1; transform: scale(1) translate(-50%, -50%); }
+      100% { opacity: 0; transform: scale(4) translate(-50%, -50%); }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <h1>فرّغ مشاعرك 🧠💥</h1>
+  <p>اختار شعورك... وخليه يخرج منك ✨</p>
+
+  <div class="feelings">
+    <button onclick="goTo('angry.html', this, '🔥')">غاضب</button>
+    <button onclick="goTo('sad.html', this, '💔')">زعلان</button>
+    <button onclick="goTo('confused.html', this, '🧠')">مشتت</button>
+    <button onclick="goTo('upset.html', this, '😤')">متضايق</button>
+  </div>
+
+  <footer>Made by Tasapeh 💖</footer>
+
+  <script>
+    function goTo(page, button, emoji) {
+      const span = document.createElement("span");
+      span.classList.add("effect");
+      span.textContent = emoji;
+      button.appendChild(span);
+      setTimeout(() => {
+        window.location.href = page;
+      }, 600);
+    }
+  </script>
+</body>
+</html>

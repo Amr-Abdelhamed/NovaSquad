@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>فضفض بالحزن</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #001f3f, #000);
+      font-family: 'Cairo', sans-serif;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #66ccff;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 80%;
+      height: 100px;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 1.1em;
+      resize: none;
+      border: none;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      background-color: #3399ff;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0077cc;
+    }
+
+    .tear {
+      font-size: 1.2em;
+      color: #66ccff;
+      margin-top: 30px;
+      animation: drop 2s ease-out forwards;
+      white-space: pre-line;
+    }
+
+    @keyframes drop {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .comfort {
+      margin-top: 30px;
+      font-size: 1.3em;
+      background-color: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 20px;
+      display: none;
+    }
+
+    .back {
+      margin-top: 20px;
+      background: transparent;
+      border: 1px solid #ccc;
+      color: #ccc;
+    }
+
+    .back:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>فضفض بحزنك 😢</h1>
+  <p>اكتب أي حاجة تعبّاك... وخلّيها تنزل دمعة 💧</p>
+
+  <textarea id="cryText" placeholder="مثلاً: حاسس بوحدة... مش قادر أتكلم مع حد..."></textarea>
+  <br>
+  <button onclick="letItOut()">فضفض</button>
+
+  <div class="tear" id="tearText"></div>
+  <div class="comfort" id="comfortBox">كل حاجة هتعدي... ومفيش حاجة بتفضل على حالها دايمًا 💙  
+إنت مش لوحدك أبداً.</div>
+
+  <button class="back" onclick="goBack()">رجوع للصفحة الرئيسية</button>
+
+  <script>
+    function letItOut() {
+      const text = document.getElementById("cryText").value.trim();
+      const tear = document.getElementById("tearText");
+      const comfort = document.getElementById("comfortBox");
+
+      if (text === "") {
+        alert("فضفض بحاجة من جواك الأول 💬");
+        return;
+      }
+
+      tear.innerText = text;
+      comfort.style.display = "block";
+    }
+
+    function goBack() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

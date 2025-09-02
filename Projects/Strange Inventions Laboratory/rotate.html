@@ -1,0 +1,48 @@
+<!-- rotate.html --><!DOCTYPE html><html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>🌀 آلة تدوير المزاج</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      direction: rtl;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      padding: 40px;
+      transition: background 1s;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background-color: #6c5ce7;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>  <h1>🌀 آلة تدوير المزاج</h1>
+  <p>اضغطي الزر علشان الخلفية تبدأ تدوّر وتغيّر مودك!</p>
+  <button onclick="startRotation()">ابدأي التدوير</button>  <script>
+    const colors = ["#ffeaa7", "#fab1a0", "#74b9ff", "#55efc4", "#fd79a8", "#fdcb6e"];
+    let i = 0;
+    let intervalId;
+
+    function startRotation() {
+      if (intervalId) return;
+      intervalId = setInterval(() => {
+        document.body.style.backgroundColor = colors[i % colors.length];
+        i++;
+      }, 800);
+    }
+  </script></body>
+</html>
